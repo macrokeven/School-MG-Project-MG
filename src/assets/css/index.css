@@ -1,0 +1,213 @@
+.my-nav-bar::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+}
+.l-row{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+}
+.card-l-row{
+    width: calc( 100% - 40px );
+    margin: 10px 20px;
+    display: flex;
+    flex-direction: row;
+}
+.l-col{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.l-center{
+    justify-content: center;
+    align-items: center;
+}
+.l-card {
+    margin: 5px 10px;
+    width: calc(100% - 20px);
+    border: 1px solid rgb(244, 244, 244);
+    border-radius: 8px;
+    box-shadow: 4px 4px 8px rgba(234, 234, 234, 0.3);
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+.l-card:first-child{
+    margin: 10px 10px 5px 10px;
+}
+
+.f-sc-regular{
+    font-family: "Pingfang-SC-Regular", serif;
+    font-size: 15px;
+    color: #000000;
+}
+.f-sc-light{
+    font-family: "Pingfang-SC-Light", serif;
+    font-size: 15px;
+    color: #000000;
+}
+
+.f-sc-thin{
+    font-family: "Pingfang-SC-Thin", serif;
+    font-size: 15px;
+    color: #000000;
+}
+
+.f-sc-medium{
+    font-family: "Pingfang-SC-Medium", serif;
+    font-size: 15px;
+    color: #000000;
+}
+
+.f-sc-semibold{
+    font-family: "Pingfang-SC-Semibold", serif;
+    font-size: 15px;
+    color: #000000;
+}
+.f-sc-ultralight{
+    font-family: "Pingfang-SC-Ultralight", serif;
+    font-size: 15px;
+    color: #000000;
+}
+.loading-box{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.t-loading__gradient-conic {
+    background: conic-gradient(from 90deg at 50% 50%, rgba(0, 82, 217, 0) 0deg, #009879 360deg) !important;
+}
+
+.lds-roller {
+    display: inline-block;
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+.lds-roller div {
+    animation: lds-roller 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    transform-origin: 40px 40px;
+}
+
+.white-div div:after {
+    content: " ";
+    display: block;
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffffff !important;
+    margin: -4px 0 0 -4px;
+}
+.lds-roller div:after {
+    content: " ";
+    display: block;
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #3f8dde;
+    margin: -4px 0 0 -4px;
+}
+.lds-roller div:nth-child(1) {
+    animation-delay: -0.036s;
+}
+.lds-roller div:nth-child(1):after {
+    top: 63px;
+    left: 63px;
+}
+.lds-roller div:nth-child(2) {
+    animation-delay: -0.072s;
+}
+.lds-roller div:nth-child(2):after {
+    top: 68px;
+    left: 56px;
+}
+.lds-roller div:nth-child(3) {
+    animation-delay: -0.108s;
+}
+.lds-roller div:nth-child(3):after {
+    top: 71px;
+    left: 48px;
+}
+.lds-roller div:nth-child(4) {
+    animation-delay: -0.144s;
+}
+.lds-roller div:nth-child(4):after {
+    top: 72px;
+    left: 40px;
+}
+.lds-roller div:nth-child(5) {
+    animation-delay: -0.18s;
+}
+.lds-roller div:nth-child(5):after {
+    top: 71px;
+    left: 32px;
+}
+.lds-roller div:nth-child(6) {
+    animation-delay: -0.216s;
+}
+.lds-roller div:nth-child(6):after {
+    top: 68px;
+    left: 24px;
+}
+.lds-roller div:nth-child(7) {
+    animation-delay: -0.252s;
+}
+.lds-roller div:nth-child(7):after {
+    top: 63px;
+    left: 17px;
+}
+.lds-roller div:nth-child(8) {
+    animation-delay: -0.288s;
+}
+.lds-roller div:nth-child(8):after {
+    top: 56px;
+    left: 12px;
+}
+@keyframes lds-roller {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.nf-button {
+    display: inline-block;
+    padding: 5px 15px;
+    background-color: white;
+    color: #2ba471;
+    text-align: center;
+    font-size: 13px;
+    cursor: pointer;
+    border: 2px solid #2ba471;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.nf-button:hover {
+    background-color: #2ba471;
+    color: white;
+}
+
+.nf-button:active {
+    background-color: #23865a;
+    border-color: #23865a;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+}
+
+ .material-symbols-outlined {
+     font-variation-settings:
+             'FILL' 0,
+             'wght' 400,
+             'GRAD' 0,
+             'opsz' 24;
+     color: #FFFFFF;
+ }
