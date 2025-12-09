@@ -28,7 +28,7 @@
       <li class="nav-item">
         <sidenav-collapse
             collapse-ref="dataAnalyze"
-            nav-text="用户管理"
+            nav-text="用戶管理"
             :class="getRoute() === 'user' ? 'active' : ''"
         >
           <template #icon>
@@ -40,7 +40,7 @@
               <sidenav-item
                   :to="{ name: 'UserInfoManage' }"
                   mini-icon="全"
-                  text="全部用户"
+                  text="全部用戶"
               />
             </ul>
 
@@ -145,11 +145,12 @@ import SidenavCollapse from "./SidenavCollapse.vue";
 import Shop from "../../components/Icon/Shop.vue";
 
 import {mapState} from "vuex";
-import {MemberIcon, SettingIcon, SystemSumIcon, TicketIcon} from "tdesign-icons-vue-next";
+import {MemberIcon, SettingIcon, SystemSumIcon, TicketIcon, ViewListIcon} from "tdesign-icons-vue-next";
 
 export default {
   name: "SidenavList",
   components: {
+    ViewListIcon,
     TicketIcon,
     SystemSumIcon,
     MemberIcon,

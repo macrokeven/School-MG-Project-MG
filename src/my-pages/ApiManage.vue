@@ -45,7 +45,7 @@
                   地址
                 </th>
                 <th class="text-uppercase text-secondary text-xl font-weight-bolder" style="width: 320px;">
-                  用户组
+                  用戶组
                 </th>
                 <th class="text-uppercase text-secondary text-xl font-weight-bolder" style="width: 160px;">
                   方法
@@ -219,8 +219,8 @@ import {AddIcon, BrowseIcon, DeleteIcon, RefreshIcon, SearchIcon} from "tdesign-
 import {MessagePlugin} from "tdesign-vue-next";
 
 const rolesMap = {
-  '11': "未认证用户",
-  '19': "普通用户",
+  '11': "未认证用戶",
+  '19': "普通用戶",
   '20': "学生",
   '21': "中介",
   '23': "房东",

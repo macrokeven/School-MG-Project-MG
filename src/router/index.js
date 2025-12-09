@@ -345,7 +345,7 @@ const routes = [
     path: "/user/user-verify",
     name: "UserVerify",
     meta:{
-      title: '/用户管理/审核认证信息'
+      title: '/用戶管理/审核认证信息'
     },
     component: () => import(/* webpackChunkName: "about" */ '@/my-pages/UserVerify.vue')
   },
@@ -353,7 +353,7 @@ const routes = [
     path: "/user/user-manage",
     name: "UserInfoManage",
     meta:{
-      title: '/用户管理/全部用户'
+      title: '/用戶管理/全部用戶'
     },
     component: () => import(/* webpackChunkName: "about" */ '@/my-pages/UserManage.vue')
   },

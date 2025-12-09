@@ -136,6 +136,13 @@ const ServerApi = {
                     dispatchMethod
                 }, fallCallBack, onFinalCallBack)
         },
+        refundByAdmin(orderId, reason, fallCallBack, onFinalCallBack) {
+            return api.authorizationRequest(
+                "/wechat-api/refund-by-admin",
+                "PUT",
+                null,
+                {orderId, reason}, fallCallBack, onFinalCallBack)
+        },
     },
     EyeDegreeInfo: {
         getEyeDegreeInfoByIdAdmin(uid, fallCallBack, onFinalCallBack) {
@@ -231,6 +238,36 @@ const ServerApi = {
                 "/glasses/get-all-glasses-info-by-series",
                 "GET",
                 null,
+                null, fallCallBack, onFinalCallBack)
+        },
+    },
+    Upload: {
+        /**
+         * 創建上傳會話（第一步）
+         * @param size 文件的大小
+         * @param mimeType 文件的 MIME 類型
+         * @param commonId 關聯的產品ID（可選）
+         */
+        createUploadSession(size, mimeType, commonId, fallCallBack, onFinalCallBack) {
+            const params = {size, mimeType};
+            if (commonId) {
+                params.commonId = commonId;
+            }
+            return api.authorizationRequest(
+                "/cloudreve/file/upload",
+                "PUT",
+                null,
+                params, fallCallBack, onFinalCallBack)
+        },
+        /**
+         * 刪除圖片
+         * @param picUrl 圖片URL
+         */
+        deletePic(picUrl, fallCallBack, onFinalCallBack) {
+            return api.authorizationRequest(
+                "/file-info/delete-pic",
+                "DELETE",
+                {picUrl},
                 null, fallCallBack, onFinalCallBack)
         },
     }

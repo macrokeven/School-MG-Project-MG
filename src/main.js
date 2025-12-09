@@ -13,6 +13,7 @@ import { createApp } from "vue";
 import App from "./App.vue";
 import store from "./store";
 import router from "./router";
+import "./assets/css/index.css";
 import "./assets/css/nucleo-icons.css";
 import "./assets/css/nucleo-svg.css";
 import VueTilt from "vue-tilt.js";

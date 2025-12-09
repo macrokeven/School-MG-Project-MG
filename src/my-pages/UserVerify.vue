@@ -12,7 +12,7 @@
             </p>
           </div>
           <div class="l-row" style="align-items: center">
-            <t-select v-model="userType" placeholder="请选择用户类型..."
+            <t-select v-model="userType" placeholder="请选择用戶类型..."
                       style="width: 150px;margin: 0 1.5rem 0 1.5rem; "
                       :options="optionUserTypeValueList" @change="getData">
             </t-select>
@@ -91,7 +91,7 @@
                 </td>
                 <td class="text-sm font-weight-normal" style="text-align: center">{{ item.idNumber }}</td>
                 <td class="text-sm font-weight-normal">
-                  <t-tag v-if="item.userType === '19'" theme="default">普通用户</t-tag>
+                  <t-tag v-if="item.userType === '19'" theme="default">普通用戶</t-tag>
                   <t-tag v-if="item.userType === '20'" theme="success">学生</t-tag>
                   <t-tag v-if="item.userType === '21'" theme="primary">中介</t-tag>
                   <t-tag v-if="item.userType === '23'" theme="danger">房东</t-tag>
@@ -140,7 +140,7 @@
   <t-dialog v-model:visible="infoDialogVisible"
             :width="'80%'"
             :footer="null"
-            header="审核用户信息"
+            header="审核用戶信息"
   >
     <div class="l-row">
       <div class="q-row">
@@ -162,9 +162,9 @@
     </div>
     <div class="l-row" style="margin-top: 20px;">
       <div class="q-row">
-        <div class="label">申请用户类型：</div>
+        <div class="label">申请用戶类型：</div>
         <div class="value">
-          <t-tag v-if="currentUser.userType === '19'" size="large" theme="default">普通用户</t-tag>
+          <t-tag v-if="currentUser.userType === '19'" size="large" theme="default">普通用戶</t-tag>
           <t-tag v-if="currentUser.userType === '20'" size="large" theme="success">学生</t-tag>
           <t-tag v-if="currentUser.userType === '21'" size="large" theme="primary">中介</t-tag>
           <t-tag v-if="currentUser.userType === '23'" size="large" theme="danger">房东</t-tag>

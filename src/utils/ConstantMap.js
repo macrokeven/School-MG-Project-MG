@@ -14,16 +14,16 @@ let constantMap = {
             "group": "全部",
             "children": [
                 {
-                    "label": "全部用户类型",
+                    "label": "全部用戶类型",
                     "value": ""
                 },
             ]
         },
         {
-            "group": "用户组",
+            "group": "用戶组",
             "children": [
                 {
-                    "label": "普通用户",
+                    "label": "普通用戶",
                     "value": "19"
                 },
                 {
@@ -52,7 +52,7 @@ let constantMap = {
             ]
         },
         {
-            "group": "用户组",
+            "group": "用戶组",
             "children": [
                 {
                     "label": "审核中",

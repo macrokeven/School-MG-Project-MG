@@ -8,7 +8,7 @@
           <div class="card-header">
             <h5 class="mb-0">发布信息审核</h5>
             <p class="mb-0 text-sm">
-              审核所有用户发布的整租和合租的信息
+              审核所有用戶发布的整租和合租的信息
             </p>
           </div>
           <div class="l-row" style="align-items: center">
@@ -146,7 +146,7 @@
                   }}
                 </td>
                 <td class="text-sm font-weight-normal">
-                  <t-tag v-if="item.publisherUserInfo.roles === '19'" theme="default">普通用户</t-tag>
+                  <t-tag v-if="item.publisherUserInfo.roles === '19'" theme="default">普通用戶</t-tag>
                   <t-tag v-if="item.publisherUserInfo.roles === '20'" theme="success">学生</t-tag>
                   <t-tag v-if="item.publisherUserInfo.roles === '21'" theme="primary">中介</t-tag>
                   <t-tag v-if="item.publisherUserInfo.roles === '23'" theme="danger">房东</t-tag>
@@ -254,7 +254,7 @@
       <div class="q-row">
         <div class="label">身份：</div>
         <div class="value">
-          <t-tag v-if="currentFlat.publisherUserInfo.roles === '19'" theme="default">普通用户</t-tag>
+          <t-tag v-if="currentFlat.publisherUserInfo.roles === '19'" theme="default">普通用戶</t-tag>
           <t-tag v-if="currentFlat.publisherUserInfo.roles === '20'" theme="success">学生</t-tag>
           <t-tag v-if="currentFlat.publisherUserInfo.roles === '21'" theme="primary">中介</t-tag>
           <t-tag v-if="currentFlat.publisherUserInfo.roles === '23'" theme="danger">房东</t-tag>

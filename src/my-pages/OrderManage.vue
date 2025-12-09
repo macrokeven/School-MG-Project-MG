@@ -25,12 +25,10 @@
               <t-checkbox key="23" :value="23">已退款</t-checkbox>
               <t-checkbox key="24" :value="24">退款失敗</t-checkbox>
             </t-checkbox-group>
-            <t-button style="margin-left: 1.5rem;width: 120px;margin-right: 10px;" theme="primary" @click="refreshData">
-              <template #icon>
-                <refresh-icon style="color:#FFFFFF;"/>
-              </template>
+            <button class="custom-btn custom-btn-primary" style="margin-left: 1.5rem;width: 120px;margin-right: 10px;" @click="refreshData">
+              <i class="ri-refresh-line"></i>
               刷新数据
-            </t-button>
+            </button>
             <div style="text-align: center;">自动刷新</div>
             <t-switch v-model="autoUpdate" style="margin-right: 20px;" size="large" @change="useAutoUpdate"/>
 
@@ -145,33 +143,25 @@
                 </td>
                 <td class="text-sm font-weight-normal">
 
-                  <t-button theme="success" style="margin-right: 10px" @click="dispatchOrder(item)">
-                    <template #icon>
-                      <send-icon/>
-                    </template>
+                  <button class="custom-btn custom-btn-success" style="margin-right: 10px" @click="dispatchOrder(item)">
+                    <i class="ri-send-plane-line"></i>
                     发货商品
-                  </t-button>
+                  </button>
 
-                  <t-button theme="primary" @click="getUserEyeDegreeInfo(item.userInfo?.uid,item)">
-                    <template #icon>
-                      <search-icon/>
-                    </template>
+                  <button class="custom-btn custom-btn-primary" @click="getUserEyeDegreeInfo(item.userInfo?.uid,item)">
+                    <i class="ri-search-line"></i>
                     度數信息
-                  </t-button>
+                  </button>
 
-                  <t-button theme="danger" style="margin-left: 10px" @click="deleteFlat(item.id)">
-                    <template #icon>
-                      <delete-icon/>
-                    </template>
+                  <button class="custom-btn custom-btn-danger" style="margin-left: 10px" @click="deleteFlat(item.id)">
+                    <i class="ri-delete-bin-line"></i>
                     刪除訂單
-                  </t-button>
+                  </button>
 
-                  <t-button theme="warning" style="margin-left: 10px" @click="deleteFlat(item.id)">
-                    <template #icon>
-                      <delete-icon/>
-                    </template>
+                  <button class="custom-btn custom-btn-warning" style="margin-left: 10px" @click="refundOrder(item)">
+                    <i class="ri-refund-line"></i>
                     退款
-                  </t-button>
+                  </button>
                 </td>
 
               </tr>
@@ -257,56 +247,120 @@
     </div>
     <div class="l-row" style="margin-top: 30px;justify-content: flex-end">
 
-      <t-button v-if="currentOrder.status === 4" theme="success" style="margin-right: 10px"
+      <button v-if="currentOrder.status === 4" class="custom-btn custom-btn-success" style="margin-right: 10px"
                 @click="updateEyeDegreeInfoByUidAdmin">
-        <template #icon>
-          <check-icon/>
-        </template>
+        <i class="ri-check-line"></i>
         完成驗光
-      </t-button>
+      </button>
 
-      <t-button theme="primary" style="margin-right: 10px" @click="updateUserEyeDegreeInfo">
-        <template #icon>
-          <refresh-icon/>
-        </template>
+      <button class="custom-btn custom-btn-primary" style="margin-right: 10px" @click="updateUserEyeDegreeInfo">
+        <i class="ri-refresh-line"></i>
         更新數據
-      </t-button>
-      <!--      <t-button theme="primary" style="margin-right: 10px;width: 150px;">实名查验</t-button>-->
+      </button>
     </div>
   </t-dialog>
 
   <t-dialog v-model:visible="showDispatchInfoDialog"
             :footer="null"
-            header="發貨信息" width="600" style="padding: 0 20px;">
+            header="發貨信息" width="550">
+    <div class="dispatch-dialog-content">
+      <!-- 发货方式选择 -->
+      <div class="form-group">
+        <label class="form-label">發貨方式</label>
+        <t-select v-model="dispatchMethod"
+                  placeholder="請選擇發貨方式"
+                  style="width: 100%;">
+          <t-option v-for="item in dispatchMethodOption"
+                    :key="item.value"
+                    :value="item.value"
+                    :label="item.label">
+          </t-option>
+        </t-select>
+      </div>
 
-    <div class="l-row" style="margin-top: 30px;justify-content: flex-end">
-      <t-select v-model="dispatchMethod" label="發貨方式：" placeholder="請選擇發貨方式" auto-width clearable>
-        <t-option v-for="item in dispatchMethodOption" :key="item.value" :value="item.value"
-                  :label="item.label"></t-option>
-      </t-select>
-    </div>
-    <div v-if="dispatchMethod===1" class="l-row" style="margin-top: 30px;align-items: center">
-      <div style="margin-right: 10px;">請選擇預計到店日期</div>
-      <t-date-picker v-model="arriveShopDate"/>
-    </div>
-    <div v-if="dispatchMethod===2" class="l-col" style="margin-top: 30px">
-      <t-select v-model="deliverCompany" label="快遞公司：" placeholder="請選擇快遞公司" auto-width clearable>
-        <t-option v-for="item in deliverCompanyOption" :key="item.value" :value="item.value"
-                  :label="item.label"></t-option>
-      </t-select>
-      <t-input v-model="deliverOrderSheetId" style="margin-top: 20px;" placeholder="請輸入快遞單號"></t-input>
-    </div>
-    <div v-if="dispatchMethod===3" class="l-row" style="margin-top: 30px;align-items: center">
-      <div style="margin-right: 10px;">請選擇預計配送日期</div>
-      <t-date-picker v-model="customDeliverDate"/>
-    </div>
+      <!-- 到店发货 -->
+      <div v-if="dispatchMethod === 1" class="form-group">
+        <label class="form-label">預計到店日期</label>
+        <t-date-picker v-model="arriveShopDate"
+                       style="width: 100%;"
+                       placeholder="請選擇日期"/>
+      </div>
 
-    <t-button theme="primary" style="margin-right: 10px;margin-top: 30px;" @click="shipOrder">
-      <template #icon>
-        <send-icon/>
+      <!-- 快递发货 -->
+      <template v-if="dispatchMethod === 2">
+        <div class="form-group">
+          <label class="form-label">快遞公司</label>
+          <t-select v-model="deliverCompany"
+                    placeholder="請選擇快遞公司"
+                    style="width: 100%;">
+            <t-option v-for="item in deliverCompanyOption"
+                      :key="item.value"
+                      :value="item.value"
+                      :label="item.label">
+            </t-option>
+          </t-select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">快遞單號</label>
+          <t-input v-model="deliverOrderSheetId"
+                   placeholder="請輸入快遞單號"
+                   style="width: 100%;"/>
+        </div>
       </template>
-      發貨
-    </t-button>
+
+      <!-- 自行配送 -->
+      <div v-if="dispatchMethod === 3" class="form-group">
+        <label class="form-label">預計配送日期</label>
+        <t-date-picker v-model="customDeliverDate"
+                       style="width: 100%;"
+                       placeholder="請選擇日期"/>
+      </div>
+
+      <!-- 操作按钮区 -->
+      <div class="dialog-footer">
+        <button class="custom-btn custom-btn-outline"
+                  @click="showDispatchInfoDialog = false">
+          取消
+        </button>
+        <button class="custom-btn custom-btn-primary"
+                  :disabled="!dispatchMethod"
+                  @click="shipOrder">
+          <i class="ri-send-plane-line"></i>
+          確認發貨
+        </button>
+      </div>
+    </div>
+  </t-dialog>
+
+  <t-dialog v-model:visible="showRefundDialog"
+            :footer="null"
+            header="退款確認" width="500">
+    <div class="dispatch-dialog-content">
+      <div class="refund-warning">
+        <p><strong>訂單信息：</strong></p>
+        <p>產品型號：{{ currentRefundOrder?.glassesInfo?.name || '/' }}</p>
+        <p>實際支付：${{ formatNumberWithCommas((currentRefundOrder?.needPayMOP / 100) || 0) }}</p>
+      </div>
+
+      <div class="form-group" style="margin-top: 20px;">
+        <label class="form-label">退款原因</label>
+        <t-textarea v-model="refundReason"
+                    placeholder="請輸入退款原因（選填）"
+                    :autosize="{ minRows: 3, maxRows: 6 }"
+                    style="width: 100%;"/>
+      </div>
+
+      <div class="dialog-footer">
+        <button class="custom-btn custom-btn-outline"
+                  @click="showRefundDialog = false">
+          取消
+        </button>
+        <button class="custom-btn custom-btn-warning"
+                  @click="confirmRefund">
+          確認退款
+        </button>
+      </div>
+    </div>
   </t-dialog>
 
   <t-image-viewer v-model="picPreViewer" :images="[currentPic]" :close-on-esc-keydown="false" :close-on-overlay="true">
@@ -316,8 +370,6 @@
 <script setup>
 import {onMounted, onUnmounted, ref} from "vue";
 import ServerApi from "@/utils/ServerApi";
-// eslint-disable-next-line no-unused-vars
-import {CheckIcon, DeleteIcon, RefreshIcon, SearchIcon, SendIcon} from "tdesign-icons-vue-next";
 import {MessagePlugin} from "tdesign-vue-next";
 
 const msg = ref(null);
@@ -329,7 +381,7 @@ const autoUpdate = ref(false);
 const delConfirmDialogVisible = ref(false);
 const currentDeleteFlatId = ref('');
 const tableData = ref([]);
-const statusList = ref([24, 23, 22, 21, 4, 2, 1, 3, 20]);
+const statusList = ref([24, 23, 22, 21, 4, 2, 1, 3, 20,10]);
 const emptyData = ref(false);
 
 const loading = ref(false);
@@ -357,6 +409,9 @@ const deliverCompanyOption = [
 const picPreViewer = ref(false);
 const showUserEyeDegreeInfoDialog = ref(false);
 const showDispatchInfoDialog = ref(false);
+const showRefundDialog = ref(false);
+const refundReason = ref('');
+const currentRefundOrder = ref(null);
 const currentUserEyeDegreeInfo = ref({
   "uid": null,
   "pdRight": null,
@@ -537,6 +592,7 @@ function shipOrder() {
           showDispatchInfoDialog.value = false;
           msg.value = null;
           MessagePlugin.success('發貨成功');
+          getData();
         }else{
           msg.value = null;
           MessagePlugin.success('發貨異常');
@@ -545,6 +601,48 @@ function shipOrder() {
       .catch(() => {
         msg.value = null;
         MessagePlugin.error('發貨失敗');
+      });
+}
+
+function refundOrder(order) {
+  currentRefundOrder.value = order;
+  refundReason.value = '';
+  showRefundDialog.value = true;
+}
+
+function confirmRefund() {
+  msg.value = MessagePlugin.loading({
+    content: '退款處理中...',
+    duration: 8000,
+    zIndex: 999999,
+    attach: 'body',
+  });
+
+  const reason = refundReason.value || '管理員申請退款';
+
+  ServerApi.OrderInfo.refundByAdmin(
+      currentRefundOrder.value.id,
+      reason,
+      (error) => {
+        console.error("退款失敗:", error);
+      },
+      () => {}
+  )
+      .then((res) => {
+        MessagePlugin.close(msg.value);
+        if(res.status === 0){
+          showRefundDialog.value = false;
+          msg.value = null;
+          MessagePlugin.success('退款成功');
+          getData();
+        }else{
+          msg.value = null;
+          MessagePlugin.error('退款異常');
+        }
+      })
+      .catch(() => {
+        msg.value = null;
+        MessagePlugin.error('退款失敗');
       });
 }
 
@@ -653,8 +751,7 @@ tr:hover {
 }
 
 td {
-  //height: 130px;
-  //line-height: 130px;
+  vertical-align: middle;
 }
 
 .label {
@@ -737,34 +834,176 @@ td {
 }
 
 .status-default {
-  background-color: #A0A0A0;
+  background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
 }
 
 .status-warning {
-  background-color: #F59E0B;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
 }
 
 .status-success {
-  background-color: #10B981;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
 }
 
 .status-primary {
-  background-color: #3B82F6;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
 }
 
 .status-danger {
-  background-color: #EF4444;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
 }
 
 .status-danger-dark {
-  background-color: #B91C1C;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
 }
 
 .status-cancel {
-  background-color: #D97706;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
 }
 
 .status-blue {
-  background-color: #2563EB;
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+}
+
+/* 发货对话框样式 */
+.dispatch-dialog-content {
+  padding: 20px 0;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1f2937;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* 退款对话框样式 */
+.refund-warning {
+  padding: 16px;
+  background-color: #fef3c7;
+  border-left: 4px solid #f59e0b;
+  border-radius: 4px;
+  color: #92400e;
+}
+
+.refund-warning p {
+  margin: 4px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.refund-warning strong {
+  font-weight: 600;
+  color: #78350f;
+}
+
+/* Remixicon 图标样式 */
+.custom-btn i[class^="ri-"] {
+  font-size: 1.1em;
+  line-height: 1;
+  margin-right: 4px;
+  vertical-align: middle;
+  display: inline-block;
+}
+
+/* 自定义按钮样式 */
+.custom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.custom-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.custom-btn:active {
+  transform: translateY(0);
+}
+
+.custom-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 主要按钮 */
+.custom-btn-primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+}
+
+.custom-btn-primary:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+/* 成功按钮 */
+.custom-btn-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+.custom-btn-success:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+/* 危险按钮 */
+.custom-btn-danger {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+}
+
+.custom-btn-danger:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+/* 警告按钮 */
+.custom-btn-warning {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+}
+
+.custom-btn-warning:hover {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+}
+
+/* 默认/轮廓按钮 */
+.custom-btn-outline {
+  background: white;
+  color: #4b5563;
+  border: 2px solid #d1d5db;
+}
+
+.custom-btn-outline:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+  color: #1f2937;
 }
 </style>

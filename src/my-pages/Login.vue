@@ -20,7 +20,7 @@
                         id="username"
                         v-model="username"
                         type="username"
-                        placeholder="用户名..."
+                        placeholder="用戶名..."
                         name="username"
                         size="lg"
                     />

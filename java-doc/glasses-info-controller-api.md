@@ -203,7 +203,7 @@ Content-Type: application/json
       "fileServerPath": "/cos/path/1064-1.webp",
       "fileType": "image/webp",
       "fileSize": 12345,
-      "uploaderUid": "当前用户uid",
+      "uploaderUid": "当前用戶uid",
       "createTime": ""
     }
   ]

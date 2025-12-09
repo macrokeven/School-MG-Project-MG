@@ -13,12 +13,21 @@ module.exports = {
     devServer: {
         proxy: {
             '/api': {
-                target: 'http://192.168.3.7:8001',
-                // target: 'https://mlife.letoy.tech:8222',
+                target: 'http://localhost:8001',
+                // target: 'https://smartglass.letoy.tech:13030',
                 ws: true,
                 changeOrigin: true,
                 pathRewrite: {
                     '^/api': '' // 把路径中的 /api 替换成空字符串
+                }
+            },
+            '/letoy-oss-serve': {
+                // target: 'http://localhost:8001',
+                target: 'https://oss.letoy.tech:3030/api/v4',
+                ws: true,
+                changeOrigin: true,
+                pathRewrite: {
+                    '^/letoy-oss-serve': '' // 把路径中的 /letoy-oss-serve 替换成空字符串
                 }
             },
 
